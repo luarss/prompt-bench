@@ -13,7 +13,7 @@ echo 'PROMPTBENCH_OAUTH_TOKEN=<token>' >> .env    # git-ignored
 pnpm validate                                     # tasks and prompts are well-formed
 pnpm bench --repeat 3                             # runs prompts × tasks × 3, writes results/<time>.json
 pnpm compare                                      # deltas vs baseline → results/<time>.md
-pnpm view                                         # promptfoo web viewer
+pnpm ui                                           # promptfoo web viewer
 ```
 
 Run from your own terminal, not inside a Claude Code session.

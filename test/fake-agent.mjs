@@ -14,6 +14,9 @@ export default class FakeAgent {
 
   async callApi(prompt, context) {
     const workingDir = context.prompt.config.working_dir;
+    if (this.config.inner_provider === undefined && "copy_working_dir" in { ...this.config, ...context.prompt.config }) {
+      throw new Error("inner provider must not see copy_working_dir: its workspace registry differs from the CLI's");
+    }
     if (prompt.includes("<request>")) {
       const tools = context.prompt.config.custom_allowed_tools;
       const rewritten = `REWRITTEN with tools ${tools.join(",")}:\n${prompt.split("<request>\n")[1].split("\n</request>")[0]}`;

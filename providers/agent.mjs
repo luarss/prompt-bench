@@ -26,7 +26,7 @@ function sumOptional(...values) {
 
 export default class PromptBenchAgent {
   constructor(options) {
-    const { inner_provider: innerProviderId, ...innerConfig } = options.config ?? {};
+    const { inner_provider: innerProviderId, copy_working_dir: _copyMode, ...innerConfig } = options.config ?? {};
     this.config = options.config;
     this.innerProviderId = innerProviderId;
     this.innerConfig = innerConfig;

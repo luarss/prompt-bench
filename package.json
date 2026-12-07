@@ -7,7 +7,7 @@
     "bench": "node scripts/bench.mjs",
     "compare": "node scripts/compare.mjs",
     "validate": "node scripts/validate.mjs",
-    "view": "promptfoo view",
+    "ui": "promptfoo view",
     "test": "node --test test/"
   },
   "dependencies": {
