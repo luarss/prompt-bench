@@ -9,6 +9,8 @@ const BENCHMARK_TOKEN = "PROMPTBENCH_OAUTH_TOKEN";
 const CLAUDE_TOKEN = "CLAUDE_CODE_OAUTH_TOKEN";
 const NON_SUBSCRIPTION_ROUTING = ["CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY"];
 const TOKEN_ALIASES = { [CLAUDE_TOKEN]: BENCHMARK_TOKEN };
+const OAUTH_TOKEN_PREFIX = "sk-ant-oat";
+const MINIMUM_TOKEN_LENGTH = 90;
 
 const MISSING_TOKEN_MESSAGE = `error: ${BENCHMARK_TOKEN} is not set.
 Runs use an empty Claude config dir and authenticate as the a-claude account:
@@ -63,11 +65,24 @@ function defaultArguments(userArguments) {
   return additions;
 }
 
+export function describeTokenProblem(token) {
+  if (!token) return MISSING_TOKEN_MESSAGE;
+  if (/\s/.test(token)) return `error: ${BENCHMARK_TOKEN} contains whitespace; paste it on one line.`;
+  if (!token.startsWith(OAUTH_TOKEN_PREFIX)) {
+    return `error: ${BENCHMARK_TOKEN} should start with ${OAUTH_TOKEN_PREFIX} (from \`a-claude setup-token\`).`;
+  }
+  if (token.length < MINIMUM_TOKEN_LENGTH) {
+    return `error: ${BENCHMARK_TOKEN} is only ${token.length} characters; it was probably cut off where the terminal wrapped it.`;
+  }
+  return null;
+}
+
 function main() {
   const fileEnvironment = loadEnvFile(process.env.PROMPTBENCH_ENV_FILE ?? join(PROJECT_DIR, ".env"));
   const usesRealClaude = !process.env.PROMPTBENCH_AGENT_PROVIDER;
-  if (usesRealClaude && !(process.env[BENCHMARK_TOKEN] || fileEnvironment[BENCHMARK_TOKEN])) {
-    console.error(MISSING_TOKEN_MESSAGE);
+  const tokenProblem = describeTokenProblem(process.env[BENCHMARK_TOKEN] || fileEnvironment[BENCHMARK_TOKEN]);
+  if (usesRealClaude && tokenProblem) {
+    console.error(tokenProblem);
     return 2;
   }
   const emptyConfigDir = mkdtempSync(join(tmpdir(), "promptbench-claude-config-"));

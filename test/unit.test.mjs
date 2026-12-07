@@ -7,7 +7,7 @@ import { describe, test } from "node:test";
 import { loadPrompts, loadTasks, splitFrontmatter } from "../lib/catalog.mjs";
 import { parseNumstat, parseTestSummary } from "../lib/grading.mjs";
 import { differenceOfMeans, isLikelyReal, meanAndStderr } from "../lib/stats.mjs";
-import { buildChildEnvironment, parseEnvFile } from "../scripts/bench.mjs";
+import { buildChildEnvironment, describeTokenProblem, parseEnvFile } from "../scripts/bench.mjs";
 import { renderReport, summarizeByPrompt } from "../scripts/compare.mjs";
 
 function withTempDir(action) {
@@ -118,6 +118,15 @@ describe("environment", () => {
     assert.deepEqual(Object.keys(environment).filter((name) => name.startsWith("ANTHROPIC_")), []);
     assert.equal(environment.CLAUDE_CODE_USE_BEDROCK, undefined);
     assert.equal(environment.PROMPTBENCH_OAUTH_TOKEN, undefined);
+  });
+
+  test("token check catches missing, wrapped, truncated and foreign tokens", () => {
+    const complete = `sk-ant-oat01-${"a".repeat(95)}`;
+    assert.equal(describeTokenProblem(complete), null);
+    assert.match(describeTokenProblem(undefined), /is not set/);
+    assert.match(describeTokenProblem(complete.slice(0, 63)), /only 63 characters/);
+    assert.match(describeTokenProblem(`${complete.slice(0, 60)} ${complete.slice(60)}`), /whitespace/);
+    assert.match(describeTokenProblem(`sk-ant-api03-${"a".repeat(95)}`), /should start with sk-ant-oat/);
   });
 
   test("shell variables win over the .env file", () => {
