@@ -25,10 +25,11 @@ function writeFixturePrompts() {
 }
 
 function runBench(extraEnvironment, outputFile) {
-  return spawnSync("node", ["scripts/bench.mjs", "-o", outputFile, "--repeat", "2"], {
+  return spawnSync("node", ["scripts/bench.mjs", "-o", outputFile, "--repeat", "2", "--no-write"], {
     cwd: PROJECT_DIR,
     encoding: "utf8",
     env: {
+      PROMPTFOO_CONFIG_DIR: join(scratch, "promptfoo-home"),
       PATH: process.env.PATH,
       HOME: process.env.HOME,
       PROMPTBENCH_AGENT_PROVIDER: "file://test/fake-agent.mjs",
