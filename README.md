@@ -50,7 +50,10 @@ promptfoo's matrix is prompts × tasks × repeats, with a single provider
 
 1. **Workspace:** `copy_working_dir` gives each run a fresh copy of `tasks/<task>/workspace`.
 2. **Agent:** Claude Code runs with the prompt (`append_system_prompt` or prepended text),
-   `permission_mode: dontAsk` and a fixed tool allowlist.
+   `permission_mode: dontAsk`, and Read, Edit, Write, Glob, Grep and unrestricted Bash
+   auto-approved so it can run its own tests like a normal session. Bash is not sandboxed:
+   the agent starts in a throwaway temp copy, but nothing technically confines its shell to
+   it. Run on a machine where that is acceptable.
 3. **Isolation:** `scripts/bench.mjs` strips every `ANTHROPIC_*` variable and points
    `CLAUDE_CONFIG_DIR` at an empty temp dir, so your CLAUDE.md, hooks, plugins and API keys
    never apply. It authenticates as the a-claude account via `CLAUDE_CODE_OAUTH_TOKEN`.

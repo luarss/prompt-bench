@@ -8,17 +8,7 @@ const MAX_BUDGET_USD = Number(process.env.PROMPTBENCH_MAX_BUDGET_USD ?? "2");
 const TASK_PLACEHOLDER = "{{instruction}}";
 
 const AGENT_TOOLS = ["Read", "Edit", "Write", "Glob", "Grep", "Bash"];
-const AUTO_APPROVED_TOOLS = [
-  "Read",
-  "Edit",
-  "Write",
-  "Glob",
-  "Grep",
-  "Bash(python3:*)",
-  "Bash(node:*)",
-  "Bash(ls:*)",
-  "Bash(cat:*)",
-];
+const AUTO_APPROVED_TOOLS = AGENT_TOOLS;
 
 const JUDGE_RUBRIC = `You are a strict senior code reviewer. The current directory is one engineer's finished
 submission for the task below. Read the code they wrote or changed and grade its quality.
