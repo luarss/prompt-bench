@@ -71,6 +71,10 @@ promptfoo's matrix is prompts × tasks × repeats, with a single provider
 
 ## Tasks
 
+The goal is many short tasks taken from real daily coding work. See
+[CONTRIBUTING.md](CONTRIBUTING.md) to add one (`pnpm new-task <id>`), and the tracking issue
+for what is wanted. Current tasks:
+
 | task | language | kind |
 |---|---|---|
 | `ttl-cache` | Python | greenfield, spec following |

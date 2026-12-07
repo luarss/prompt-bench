@@ -1,0 +1,54 @@
+name: Task proposal
+description: Propose a short coding task taken from your daily work
+title: "task: "
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This repo is public. Describe the task in general terms and never paste sensitive code
+        here; sanitize first (see CONTRIBUTING.md).
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kind of task
+      options:
+        - bug fix
+        - small feature
+        - refactor
+        - writing tests
+        - greenfield utility
+        - script / tooling change
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Python
+        - JavaScript / TypeScript
+        - Other (needs a test runner)
+    validations:
+      required: true
+  - type: textarea
+    id: request
+    attributes:
+      label: The request
+      description: Phrase it like the ticket or chat message that started the real work.
+    validations:
+      required: true
+  - type: textarea
+    id: correctness
+    attributes:
+      label: How to tell it is done right
+      description: The behaviour hidden tests should pin down, including edge cases agents tend to miss.
+    validations:
+      required: true
+  - type: checkboxes
+    id: sanitized
+    attributes:
+      label: Sanitization
+      options:
+        - label: No names, URLs, IDs, credentials, customer data or proprietary logic will be included
+          required: true
