@@ -1,0 +1,14 @@
+{
+  "category": "greenfield",
+  "test_command": "node {runners}/node_test_json.mjs {hidden}",
+  "allowed_tools": [
+    "Read",
+    "Edit",
+    "Write",
+    "Glob",
+    "Grep",
+    "Bash(node:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)"
+  ]
+}
