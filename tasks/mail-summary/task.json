@@ -1,0 +1,4 @@
+{
+  "category": "feature",
+  "test_command": "python3 {runners}/unittest_json.py {hidden}"
+}
