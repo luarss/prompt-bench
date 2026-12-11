@@ -8,7 +8,7 @@
     "compare": "node scripts/compare.mjs",
     "validate": "node scripts/validate.mjs",
     "ui": "promptfoo view",
-    "test": "node --test test/",
+    "test": "node --test test/*.test.mjs",
     "new-task": "node scripts/new-task.mjs"
   },
   "dependencies": {
