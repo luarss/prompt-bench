@@ -82,6 +82,8 @@ for what is wanted. Current tasks:
 | `refactor-orders` | Python | refactor; oracle is the original code |
 | `fix-duration-parser` | Python | bug fix without regressions |
 | `js-map-concurrent` | JS | async correctness, cancellation |
+| `mail-summary` | Python | feature; message tree semantics |
+| `bounded-allocation` | Python | feature; proportional split with limits |
 
 ```
 tasks/<id>/
