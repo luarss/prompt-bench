@@ -26,6 +26,7 @@ Run from your own terminal, not inside a Claude Code session.
 | `PROMPTBENCH_PROMPTS` | all | comma-separated prompt ids; baseline always runs |
 | `PROMPTBENCH_TASKS` | all | comma-separated task ids |
 | `PROMPTBENCH_MODEL` | `claude-sonnet-5-5` | agent model |
+| `PROMPTBENCH_EFFORT` | Claude Code's default for the model | agent effort: `low`, `medium`, `high`, `xhigh` or `max` |
 | `PROMPTBENCH_JUDGE_MODEL` | `claude-opus-5-5` | judge model |
 | `PROMPTBENCH_NO_JUDGE` | unset | `1` skips the judge |
 | `PROMPTBENCH_MAX_BUDGET_USD` | `2` | per agent run |

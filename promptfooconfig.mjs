@@ -2,6 +2,7 @@ import { BASELINE_PROMPT_ID, listFromEnv, loadPrompts, loadTasks } from "./lib/c
 
 const AGENT_MODEL = process.env.PROMPTBENCH_MODEL ?? "claude-sonnet-5-5";
 const JUDGE_MODEL = process.env.PROMPTBENCH_JUDGE_MODEL ?? "claude-opus-5-5";
+const AGENT_EFFORT = process.env.PROMPTBENCH_EFFORT || undefined;
 const AGENT_PROVIDER = process.env.PROMPTBENCH_AGENT_PROVIDER || "anthropic:claude-agent-sdk";
 const JUDGE_ENABLED = process.env.PROMPTBENCH_NO_JUDGE !== "1";
 const MAX_BUDGET_USD = Number(process.env.PROMPTBENCH_MAX_BUDGET_USD ?? "2");
@@ -80,6 +81,7 @@ const agentProvider = {
   config: {
     inner_provider: AGENT_PROVIDER,
     model: AGENT_MODEL,
+    ...(AGENT_EFFORT ? { effort: AGENT_EFFORT } : {}),
     working_dir: "tasks/{{task}}/workspace",
     copy_working_dir: "copy",
     tools: AGENT_TOOLS,
