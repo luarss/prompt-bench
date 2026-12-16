@@ -1,6 +1,7 @@
 # prompt-bench
 
 Do the "this prompt makes Claude write better code" prompts from Twitter actually help?
+See [FINDINGS.md](FINDINGS.md) for which ones did.
 Each prompt runs against the same coding tasks as an empty-prompt `baseline`, on
 [promptfoo](https://www.promptfoo.dev) driving Claude Code through the Claude Agent SDK.
 
