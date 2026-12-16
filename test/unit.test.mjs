@@ -9,6 +9,7 @@ import { parseNumstat, parseTestSummary } from "../lib/grading.mjs";
 import { differenceOfMeans, isLikelyReal, meanAndStderr } from "../lib/stats.mjs";
 import { buildChildEnvironment, describeTokenProblem, parseEnvFile } from "../scripts/bench.mjs";
 import { renderReport, summarizeByPrompt } from "../scripts/compare.mjs";
+import { checkPrompt } from "../scripts/validate.mjs";
 
 function withTempDir(action) {
   const directory = mkdtempSync(join(tmpdir(), "promptbench-test-"));
@@ -68,6 +69,20 @@ describe("catalog", () => {
       writePrompts(directory, { "baseline.md": "", "a.md": "---\ndelivery: carrier-pigeon\n---\nA" });
       assert.throws(() => loadPrompts(directory), /delivery must be one of/);
     });
+  });
+
+  test("prompt check requires provenance and rejects image-only prompts", () => {
+    const complete = { author: "@a", source: "https://x.com/a/status/1", claim: "better code" };
+    const prompt = (metadata, text) => ({ id: "p", metadata, text });
+    assert.deepEqual(checkPrompt({ id: "baseline", metadata: {}, text: "" }), []);
+    assert.deepEqual(checkPrompt(prompt(complete, "Be terse.")), []);
+    assert.match(checkPrompt(prompt({ author: "@a" }, "Be terse.")).join(), /missing source, claim/);
+    assert.match(checkPrompt(prompt(complete, "")).join(), /empty/);
+    assert.match(checkPrompt(prompt(complete, "Tips ![Image](https://pbs.twimg.com/x.png)")).join(), /image links/);
+  });
+
+  test("bundled prompts pass the prompt check", () => {
+    for (const bundled of loadPrompts()) assert.deepEqual(checkPrompt(bundled), [], bundled.id);
   });
 
   test("bundled tasks load with instruction, test command and hidden tests", () => {
