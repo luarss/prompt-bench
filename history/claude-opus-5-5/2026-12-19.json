@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-19",
+  "commit": "220ee422a0f683f6b093906f86bf9d7254e1b827",
+  "agent_model": "claude-opus-5-5",
+  "effort": "medium",
+  "judge_model": "claude-opus-5-5",
+  "claude_agent_sdk_version": "0.3.330",
+  "promptfoo_version": "0.126.0",
+  "repeats": 3,
+  "overall": {
+    "runs": 18,
+    "errors": 0,
+    "correctness": {
+      "mean": 1,
+      "stderr": 0
+    },
+    "solved": {
+      "mean": 1,
+      "stderr": 0
+    },
+    "quality": {
+      "mean": 0.778888888888889,
+      "stderr": 0.014093267499634965
+    },
+    "lines_added": {
+      "mean": 157.44444444444446,
+      "stderr": 16.492268385067973
+    },
+    "cost": {
+      "mean": 0.1647159888888889,
+      "stderr": 0.010856039398393406
+    },
+    "seconds": {
+      "mean": 44.336499999999994,
+      "stderr": 4.013820315423923
+    }
+  },
+  "tasks": {
+    "bounded-allocation": {
+      "runs": 3,
+      "errors": 0,
+      "correctness": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "solved": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "quality": {
+        "mean": 0.6733333333333333,
+        "stderr": 0.006666666666666672
+      },
+      "lines_added": {
+        "mean": 110,
+        "stderr": 6.3508529610858835
+      },
+      "cost": {
+        "mean": 0.174392,
+        "stderr": 0.006757929506389752
+      },
+      "seconds": {
+        "mean": 44.30766666666667,
+        "stderr": 0.8122040657645377
+      }
+    },
+    "fix-duration-parser": {
+      "runs": 3,
+      "errors": 0,
+      "correctness": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "solved": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "quality": {
+        "mean": 0.7633333333333333,
+        "stderr": 0.018559214542766756
+      },
+      "lines_added": {
+        "mean": 88.66666666666667,
+        "stderr": 11.566234381931649
+      },
+      "cost": {
+        "mean": 0.12836499999999998,
+        "stderr": 0.004257835794547893
+      },
+      "seconds": {
+        "mean": 31.593,
+        "stderr": 0.5042747267115429
+      }
+    },
+    "js-map-concurrent": {
+      "runs": 3,
+      "errors": 0,
+      "correctness": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "solved": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "quality": {
+        "mean": 0.8433333333333333,
+        "stderr": 0.01201850425154664
+      },
+      "lines_added": {
+        "mean": 265.3333333333333,
+        "stderr": 13.370780746754384
+      },
+      "cost": {
+        "mean": 0.16455713333333336,
+        "stderr": 0.005832421526071118
+      },
+      "seconds": {
+        "mean": 43.324666666666666,
+        "stderr": 1.7731915983458872
+      }
+    },
+    "mail-summary": {
+      "runs": 3,
+      "errors": 0,
+      "correctness": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "solved": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "quality": {
+        "mean": 0.79,
+        "stderr": 0.02081665999466132
+      },
+      "lines_added": {
+        "mean": 109.33333333333333,
+        "stderr": 2.848001248439177
+      },
+      "cost": {
+        "mean": 0.14230346666666666,
+        "stderr": 0.0013242126834882312
+      },
+      "seconds": {
+        "mean": 36.980333333333334,
+        "stderr": 0.5022974992748583
+      }
+    },
+    "refactor-orders": {
+      "runs": 3,
+      "errors": 0,
+      "correctness": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "solved": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "quality": {
+        "mean": 0.7799999999999999,
+        "stderr": 0.011547005383792526
+      },
+      "lines_added": {
+        "mean": 139,
+        "stderr": 4.041451884327381
+      },
+      "cost": {
+        "mean": 0.2542868,
+        "stderr": 0.00835450207014157
+      },
+      "seconds": {
+        "mean": 78.992,
+        "stderr": 3.850135105854515
+      }
+    },
+    "ttl-cache": {
+      "runs": 3,
+      "errors": 0,
+      "correctness": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "solved": {
+        "mean": 1,
+        "stderr": 0
+      },
+      "quality": {
+        "mean": 0.8233333333333334,
+        "stderr": 0.014529663145135562
+      },
+      "lines_added": {
+        "mean": 232.33333333333334,
+        "stderr": 7.2188026092359046
+      },
+      "cost": {
+        "mean": 0.12439153333333332,
+        "stderr": 0.007614923196227558
+      },
+      "seconds": {
+        "mean": 30.82133333333333,
+        "stderr": 1.3839781228200267
+      }
+    }
+  }
+}
